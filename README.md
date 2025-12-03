@@ -1,41 +1,15 @@
-# Capítulo 1: Fundamentos y Configuración Inicial
-
-## 🎯 Objetivos
-El objetivo de este capítulo fue establecer el entorno de desarrollo profesional, descargar el "Starter Kit" del curso oficial de Next.js y comprender la estructura de archivos del framework.
+# Capítulo 4: Creación de Layouts y Páginas
 
 ## 🧠 Conceptos Aprendidos
 
-### 1. Estructura de Carpetas en Next.js (App Router)
-Aprendí que Next.js tiene una estructura específica:
-*   **/app**: Contiene todas las rutas, componentes y lógica de la aplicación. Es el núcleo del "App Router".
-*   **/app/lib**: Contiene funciones de utilidad y datos simulados (mock data) reutilizables.
-*   **/app/ui**: Contiene componentes de interfaz de usuario (como botones y formularios) ya estilizados.
-*   **/public**: Almacena archivos estáticos como imágenes y fuentes que se sirven directamente.
-*   **Configuración**: Archivos como `next.config.mjs` manejan la configuración del compilador y el servidor.
+### 1. Enrutamiento por Sistema de Archivos (File-system Routing)
+Next.js utiliza las carpetas para definir las rutas de la URL.
+*   Crear una carpeta `dashboard` habilita la ruta `/dashboard`.
+*   Para que la ruta sea accesible, debe contener un archivo `page.tsx`.
 
-### 2. Ejecución del entorno
-*   Comando `npm run dev`: Inicia el servidor de desarrollo en el puerto 3000. Soporta "Hot Reloading" (los cambios se ven al instante sin recargar).
+### 2. Nested Routing (Rutas anidadas)
+*   Al crear carpetas dentro de otras (ej: `/dashboard/invoices`), creamos sub-rutas automáticamente.
 
-## 💻 Configuración Realizada
-*   Se clonó el repositorio de ejemplo usando `npx create-next-app`.
-*   Se inicializó el control de versiones con Git.
-*   Se creó la rama `chapter-1` para aislar el progreso de esta etapa.
-
-## 📸 Evidencia
-La aplicación corre correctamente en `localhost:3000` mostrando la página de bienvenida de "Acme Dashboard".
-# Capítulo 3: Optimización de Fuentes e Imágenes
-
-## 🧠 Conceptos Aprendidos
-
-### 1. Optimización de Fuentes (`next/font`)
-*   **Problema:** Usar fuentes externas suele causar un parpadeo en la carga (FOIT/FOUT).
-*   **Solución:** Next.js descarga los archivos de fuente en el momento de la construcción (build) y los aloja junto con los otros activos estáticos.
-*   **Implementación:** Usé `Inter` como fuente global en `layout.tsx` y `Lusitana` para detalles específicos.
-
-### 2. Componente `<Image>`
-*   **Problema:** Las imágenes HTML estándar no son responsivas por defecto y causan "Layout Shift" (movimiento del contenido al cargar).
-*   **Solución:** El componente `<Image />` de Next.js:
-    *   Redimensiona automáticamente las imágenes.
-    *   Evita el layout shift reservando el espacio.
-    *   Carga las imágenes de forma diferida (Lazy loading) (solo cuando entran en pantalla).
-*   **Código:** Se implementó una lógica de clases CSS (`hidden` y `block`) para mostrar una imagen distinta en móvil y en escritorio.
+### 3. Layouts (`layout.tsx`)
+*   Un archivo `layout.tsx` permite compartir UI (como una barra lateral) entre múltiples páginas.
+*   **Beneficio:** Al navegar entre páginas hijas, el Layout **no se renderiza de nuevo**, solo se actualiza el contenido (`children`). Esto mejora el rendimiento y mantiene el estado (ej: si tuvieras un chat en el sidebar, no se desconectaría al cambiar de página).
