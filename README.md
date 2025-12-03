@@ -23,3 +23,19 @@ Aprendí que Next.js tiene una estructura específica:
 
 ## 📸 Evidencia
 La aplicación corre correctamente en `localhost:3000` mostrando la página de bienvenida de "Acme Dashboard".
+# Capítulo 3: Optimización de Fuentes e Imágenes
+
+## 🧠 Conceptos Aprendidos
+
+### 1. Optimización de Fuentes (`next/font`)
+*   **Problema:** Usar fuentes externas suele causar un parpadeo en la carga (FOIT/FOUT).
+*   **Solución:** Next.js descarga los archivos de fuente en el momento de la construcción (build) y los aloja junto con los otros activos estáticos.
+*   **Implementación:** Usé `Inter` como fuente global en `layout.tsx` y `Lusitana` para detalles específicos.
+
+### 2. Componente `<Image>`
+*   **Problema:** Las imágenes HTML estándar no son responsivas por defecto y causan "Layout Shift" (movimiento del contenido al cargar).
+*   **Solución:** El componente `<Image />` de Next.js:
+    *   Redimensiona automáticamente las imágenes.
+    *   Evita el layout shift reservando el espacio.
+    *   Carga las imágenes de forma diferida (Lazy loading) (solo cuando entran en pantalla).
+*   **Código:** Se implementó una lógica de clases CSS (`hidden` y `block`) para mostrar una imagen distinta en móvil y en escritorio.
