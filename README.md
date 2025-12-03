@@ -1,15 +1,16 @@
-# Capítulo 4: Creación de Layouts y Páginas
+# Capítulo 5: Navegación y Estado Activo
 
 ## 🧠 Conceptos Aprendidos
 
-### 1. Enrutamiento por Sistema de Archivos (File-system Routing)
-Next.js utiliza las carpetas para definir las rutas de la URL.
-*   Crear una carpeta `dashboard` habilita la ruta `/dashboard`.
-*   Para que la ruta sea accesible, debe contener un archivo `page.tsx`.
+### 1. Componente `<Link>` vs etiqueta `<a>`
+*   En HTML tradicional, `<a>` causa una recarga completa de la página (Full Page Refresh).
+*   En Next.js, `<Link>` permite la **navegación del lado del cliente (Client-side navigation)**. JavaScript intercepta el clic y cambia solo el contenido necesario, sin recargar el navegador. Esto hace que la app se sienta instantánea.
 
-### 2. Nested Routing (Rutas anidadas)
-*   Al crear carpetas dentro de otras (ej: `/dashboard/invoices`), creamos sub-rutas automáticamente.
+### 2. Automatic Code Splitting (División de código)
+Next.js divide el código por rutas. Al cargar la página de inicio, no carga el código de "Invoices" hasta que sea necesario. Sin embargo, cuando aparece un componente `<Link>` en pantalla, Next.js hace **prefetching** (precarga) del código de esa ruta en segundo plano.
 
-### 3. Layouts (`layout.tsx`)
-*   Un archivo `layout.tsx` permite compartir UI (como una barra lateral) entre múltiples páginas.
-*   **Beneficio:** Al navegar entre páginas hijas, el Layout **no se renderiza de nuevo**, solo se actualiza el contenido (`children`). Esto mejora el rendimiento y mantiene el estado (ej: si tuvieras un chat en el sidebar, no se desconectaría al cambiar de página).
+### 3. Patrón: Active Links (Enlaces Activos)
+*   Para resaltar el enlace de la página actual, necesitamos saber la URL.
+*   Usamos el hook `usePathname()` de `next/navigation`.
+*   **'use client':** Como `usePathname` es un hook de React, convertimos `nav-links.tsx` en un Client Component agregando `'use client'` al inicio del archivo.
+*   **clsx:** Librería utilizada para aplicar clases CSS de forma condicional (si `pathname === link.href`, aplica color azul).
